@@ -300,7 +300,17 @@ describe("generated platform rendering", () => {
       const swiftOf = (spec: LocalSQLiteRawSpec): string =>
         renderRaw(spec).swift;
 
-      typecheck(swiftOf(await loadExampleRaw()) + NULLABLE_USE_SITE);
+      const brandedIdentity = await loadExampleRaw();
+      const theme = tableNamed(brandedIdentity, "app_settings").columns.find(
+        (column) => column.name === "theme",
+      );
+      if (theme === undefined) {
+        throw new Error("the test spec needs a theme column");
+      }
+      // A valid brand can share the binding type's short name. The open still
+      // needs the engine's validator while operations use the brand.
+      theme.brand = "CurlewSQLiteIdentity";
+      typecheck(swiftOf(brandedIdentity) + NULLABLE_USE_SITE);
       typecheck(
         swiftOf(withSchemaMigrations(cloneSpec(await loadExampleRaw()))),
       );

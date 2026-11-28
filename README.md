@@ -110,6 +110,9 @@ const sources = renderLocalSQLiteSources(
 - **Android:** include curlew-sqlite's `curlewsqlite` Gradle module and depend
   on it from the module that compiles the generated Kotlin.
 
+Use curlew-sqlite v0.2.0 with the released generator from the install command
+above. When generating from this source checkout, use curlew-sqlite v0.3.0.
+
 curlew-sqlite's README has both recipes. Each open checks the engine's version
 floor and exact source ID, and refuses an engine that is not the pinned one.
 

@@ -103,7 +103,8 @@ function renderKotlin(
     // The whole binding surface. Nothing from org.sqlite.database.* is imported any more:
     // the AAR supplies the engine, and CurlewSQLite supplies the only route to it.
     `import ${BINDING_PACKAGE}.CurlewSQLite`,
-    `import ${BINDING_PACKAGE}.CurlewSQLiteIdentity`,
+    // Brands start with an uppercase letter, so they cannot shadow this alias.
+    `import ${BINDING_PACKAGE}.CurlewSQLiteIdentity as _CurlewSQLiteIdentity`,
     "import java.io.File",
     "import java.io.IOException",
   ].join("\n");

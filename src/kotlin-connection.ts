@@ -310,7 +310,7 @@ export const KOTLIN_COMPANION_METHODS = `        // Named rather than a trailing
 
         private fun validateRuntimeIdentity(raw: Long) {
             assertNotMainThread("validate runtime identity")
-            CurlewSQLiteIdentity.validateRuntimeIdentity(
+            _CurlewSQLiteIdentity.validateRuntimeIdentity(
                 readPragmaTextOn(raw, SQLITE_VERSION_SQL),
                 readPragmaTextOn(raw, SQLITE_SOURCE_ID_SQL),
             )

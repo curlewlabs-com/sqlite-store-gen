@@ -16,11 +16,12 @@ fi
 engine=$(cd "$1" && pwd)
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
-c_target="$here/Sources/CurlewSQLite"
+c_target="$here/Sources/CurlewSQLiteC"
+binding_target="$here/Sources/CurlewSQLite"
 swift_target="$here/Sources/ExampleStore"
 
 rm -rf "$here/Sources"
-mkdir -p "$c_target/include" "$swift_target"
+mkdir -p "$c_target/include" "$binding_target" "$swift_target"
 
 lock="$engine/curlew-sqlite.lock.json"
 url=$(plutil -extract archive.url raw -o - "$lock")
@@ -34,10 +35,10 @@ cp "$engine/ios/CurlewSQLiteShim.c" "$c_target/"
 cp "$engine/ios/CurlewSQLiteShim.h" "$c_target/include/"
 cp "$lock" "$c_target/"
 
-# In the pod the identity check is Swift inside the CurlewSQLite module. A Swift package
-# target is C or Swift, not both, so here it compiles into the module the generated Swift
-# is in, which resolves the same unqualified name.
-cp "$engine/ios/CurlewSQLiteIdentity.swift" "$swift_target/"
+# SwiftPM builds C and Swift in separate targets. Re-export the shim so the
+# test binding exposes both the C functions and Swift identity under the pod's import.
+cp "$engine/ios/CurlewSQLiteIdentity.swift" "$binding_target/"
+printf '%s\n' '@_exported import CurlewSQLiteC' >"$binding_target/Exports.swift"
 
 bun --no-install "$root/src/cli.ts" "$root/example/spec.json" \
     --kotlin-package org.example.reader.storage \

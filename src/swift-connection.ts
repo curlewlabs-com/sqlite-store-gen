@@ -372,7 +372,7 @@ ${swiftSpanState}
                 detail: "version or source ID column was NULL"
             )
         }
-        try CurlewSQLiteIdentity.validateRuntimeIdentity(
+        try CurlewSQLite.CurlewSQLiteIdentity.validateRuntimeIdentity(
             version: String(cString: versionBytes),
             sourceId: String(cString: sourceIDBytes)
         )

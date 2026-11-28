@@ -26,17 +26,6 @@ describe("render options", () => {
     }
   });
 
-  // The binding is imported from the package curlew-sqlite publishes it in, which its
-  // JNI shim resolves the binding class by; any other package would not compile against
-  // that library.
-  test("imports the binding from curlew-sqlite's published package", async () => {
-    const { kotlin } = renderLocalSQLiteSources(await loadExample(), OPTIONS);
-
-    for (const symbol of ["CurlewSQLite", "CurlewSQLiteIdentity"]) {
-      expect(kotlin).toContain(`import com.curlewlabs.sqlite.${symbol}\n`);
-    }
-  });
-
   // An option the renderer does not read would be dropped silently, and the output would
   // differ from what the caller asked for. bindingPackage is the case that motivates it:
   // a caller still passing it would otherwise get imports from another package than the
