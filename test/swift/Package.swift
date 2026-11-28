@@ -10,7 +10,7 @@ import PackageDescription
 // manifest, so this build compiles the amalgamation exactly as the pod does.
 let pinURL = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent()
-    .appendingPathComponent("Sources/CurlewSQLite/CurlewSQLite.lock.json")
+    .appendingPathComponent("Sources/CurlewSQLite/curlew-sqlite.lock.json")
 let pin = try JSONSerialization.jsonObject(with: Data(contentsOf: pinURL)) as! [String: Any]
 let definitions = (pin["compile_definitions"] as! [String]).map { definition -> CSetting in
     let parts = definition.split(separator: "=", maxSplits: 1).map(String.init)
@@ -23,7 +23,7 @@ let package = Package(
     targets: [
         .target(
             name: "CurlewSQLite",
-            exclude: ["CurlewSQLite.lock.json"],
+            exclude: ["curlew-sqlite.lock.json"],
             cSettings: definitions
         ),
         .target(name: "ExampleStore", dependencies: ["CurlewSQLite"]),

@@ -32,11 +32,7 @@ describe("render options", () => {
   test("imports the binding from curlew-sqlite's published package", async () => {
     const { kotlin } = renderLocalSQLiteSources(await loadExample(), OPTIONS);
 
-    for (const symbol of [
-      "AndroidBundledSQLiteSourceIdGuard",
-      "AndroidBundledSQLiteVersionGuard",
-      "CurlewSQLite",
-    ]) {
+    for (const symbol of ["CurlewSQLite", "CurlewSQLiteIdentity"]) {
       expect(kotlin).toContain(`import com.curlewlabs.sqlite.${symbol}\n`);
     }
   });

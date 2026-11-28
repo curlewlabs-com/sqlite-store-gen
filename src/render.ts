@@ -58,7 +58,7 @@ import { KOTLIN_BINDERS, SWIFT_BINDERS } from "./binders";
 // lose the budget learns so while it can still report it.
 const SQLITE_BUSY_TIMEOUT_MILLIS = 2500;
 
-// The Kotlin package curlew-sqlite publishes its binding and engine guards in. Its JNI
+// The Kotlin package curlew-sqlite publishes its binding and identity check in. Its JNI
 // shim resolves the binding class by this name, so the emitted imports name it too.
 const BINDING_PACKAGE = "com.curlewlabs.sqlite";
 
@@ -100,11 +100,10 @@ function renderKotlin(
   const imports = [
     "import android.content.Context",
     "import android.os.Looper",
-    `import ${BINDING_PACKAGE}.AndroidBundledSQLiteSourceIdGuard`,
-    `import ${BINDING_PACKAGE}.AndroidBundledSQLiteVersionGuard`,
     // The whole binding surface. Nothing from org.sqlite.database.* is imported any more:
     // the AAR supplies the engine, and CurlewSQLite supplies the only route to it.
     `import ${BINDING_PACKAGE}.CurlewSQLite`,
+    `import ${BINDING_PACKAGE}.CurlewSQLiteIdentity`,
     "import java.io.File",
     "import java.io.IOException",
   ].join("\n");

@@ -22,7 +22,7 @@ swift_target="$here/Sources/ExampleStore"
 rm -rf "$here/Sources"
 mkdir -p "$c_target/include" "$swift_target"
 
-lock="$engine/CurlewSQLite.lock.json"
+lock="$engine/curlew-sqlite.lock.json"
 url=$(plutil -extract archive.url raw -o - "$lock")
 sha256=$(plutil -extract archive.sha256 raw -o - "$lock")
 prefix=$(plutil -extract archive.strip_prefix raw -o - "$lock")
@@ -37,7 +37,7 @@ cp "$lock" "$c_target/"
 # In the pod the identity check is Swift inside the CurlewSQLite module. A Swift package
 # target is C or Swift, not both, so here it compiles into the module the generated Swift
 # is in, which resolves the same unqualified name.
-cp "$engine/ios/CurlewSQLiteProviderIdentity.swift" "$swift_target/"
+cp "$engine/ios/CurlewSQLiteIdentity.swift" "$swift_target/"
 
 bun --no-install "$root/src/cli.ts" "$root/example/spec.json" \
     --kotlin-package org.example.reader.storage \

@@ -66,7 +66,7 @@ jobs:
         with:
           repository: curlewlabs-com/curlew-sqlite
           # renovate: datasource=github-tags depName=curlewlabs-com/curlew-sqlite pin=digest
-          ref: 7346e624c990ad9fa4ba0473c1a504a1e46aab57 # v0.2.0
+          ref: 57aa29dc31d36e56f94811ee0ff92ce0550f3ce7 # v0.3.0
           path: vendor/curlew-sqlite
           persist-credentials: false
       - if: matrix.build-mode == 'manual'
