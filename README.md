@@ -53,10 +53,12 @@ What is left at run time is plain prepared statements over a pinned engine.
 
 ### Install
 
-The package is published as a release asset rather than to a registry:
+Install the package from its GitHub release tarball. Copy the exact Bun command
+from the
+[latest release notes](https://github.com/curlewlabs-com/sqlite-store-gen/releases/latest).
 
 ```sh
-bun add https://github.com/curlewlabs-com/sqlite-store-gen/releases/download/v0.4.0/curlewlabs-com-sqlite-store-gen-0.4.0.tgz
+bun add 'https://github.com/curlewlabs-com/sqlite-store-gen/releases/download/<tag>/curlewlabs-com-sqlite-store-gen-<version>.tgz'
 ```
 
 ### Generate
