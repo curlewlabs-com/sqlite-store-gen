@@ -253,6 +253,8 @@ func curlew_sqlite3_errmsg(_ db: OpaquePointer?) -> UnsafePointer<CChar>? { nil 
 func curlew_sqlite3_extended_errcode(_ db: OpaquePointer?) -> Int32 { 0 }
 func curlew_sqlite3_db_config_defensive(_ db: OpaquePointer, _ on: Int32, _ out: UnsafeMutablePointer<Int32>) -> Int32 { 0 }
 
-enum CurlewSQLiteProviderIdentity {
-    static func validateRuntimeIdentity(version: String, sourceID: String) throws {}
+enum CurlewSQLite {
+    enum CurlewSQLiteIdentity {
+        static func validateRuntimeIdentity(version: String, sourceId: String) throws {}
+    }
 }`;

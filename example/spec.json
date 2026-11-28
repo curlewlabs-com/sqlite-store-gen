@@ -55,7 +55,7 @@
           "name": "words_per_minute",
           "sqliteType": "INTEGER",
           "nullable": false,
-          "brand": "AppSettingsWordsPerMinute",
+          "brand": "CurlewSQLiteIdentity",
           "default": 250
         },
         {

@@ -300,6 +300,8 @@ describe("generated platform rendering", () => {
       const swiftOf = (spec: LocalSQLiteRawSpec): string =>
         renderRaw(spec).swift;
 
+      // The example's words-per-minute brand shares the binding's type name, so
+      // a generated open must resolve the engine's validator independently.
       typecheck(swiftOf(await loadExampleRaw()) + NULLABLE_USE_SITE);
       typecheck(
         swiftOf(withSchemaMigrations(cloneSpec(await loadExampleRaw()))),

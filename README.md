@@ -110,6 +110,9 @@ const sources = renderLocalSQLiteSources(
 - **Android:** include curlew-sqlite's `curlewsqlite` Gradle module and depend
   on it from the module that compiles the generated Kotlin.
 
+Use curlew-sqlite v0.2.0 with the released generator from the install command
+above. When generating from this source checkout, use curlew-sqlite v0.3.0.
+
 curlew-sqlite's README has both recipes. Each open checks the engine's version
 floor and exact source ID, and refuses an engine that is not the pinned one.
 
@@ -288,8 +291,8 @@ bun run typecheck
 bun run test
 ```
 
-The native checks need a checkout of curlew-sqlite. The Swift package needs
-macOS and Xcode:
+The native checks need a checkout of the curlew-sqlite release pinned in CI. The
+Swift package needs macOS and Xcode:
 
 ```sh
 sh test/swift/prepare.sh ../curlew-sqlite && swift test --package-path test/swift
