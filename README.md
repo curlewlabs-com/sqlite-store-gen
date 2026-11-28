@@ -291,8 +291,8 @@ bun run typecheck
 bun run test
 ```
 
-The native checks need a checkout of the curlew-sqlite release pinned in CI.
-The Swift package needs macOS and Xcode:
+The native checks need a checkout of the curlew-sqlite release pinned in CI. The
+Swift package needs macOS and Xcode:
 
 ```sh
 sh test/swift/prepare.sh ../curlew-sqlite && swift test --package-path test/swift
