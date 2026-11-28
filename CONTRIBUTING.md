@@ -51,7 +51,8 @@ below in order, on a `main` commit whose required checks have passed. A major
 version, a 1.0, or a minor before 1.0 that changes an interface consumers use
 needs the maintainer's explicit approval before its tag is pushed.
 
-1. Set `version` in `package.json` on `main`.
+1. Set `version` in `package.json` on `main` and update the install URL in
+   `README.md` to match.
 2. Push the tag `vX.Y.Z` at that commit. The Release workflow runs CI, packs the
    tarball and opens a draft release with it attached.
 3. Check the draft, then publish it. Releases are immutable: a published
