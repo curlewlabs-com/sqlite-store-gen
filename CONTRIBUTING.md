@@ -6,7 +6,7 @@ is whether it keeps the Kotlin and Swift storage layers it emits typed, closed
 platforms, and keeps a spec it cannot generate correctly from generating at all.
 Bug fixes, sharper spec errors, and clearer docs are all welcome.
 
-Use [Bun](https://bun.sh) 1.4.4. Keep changes on a branch and open a pull
+Use the [Bun](https://bun.sh) version pinned in [CI](.github/workflows/ci.yml). Keep changes on a branch and open a pull
 request that says what behavior changes and how you verified it.
 
 ```sh
