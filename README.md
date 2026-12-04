@@ -284,7 +284,7 @@ built; the others are worth knowing before you write such a spec.
 
 ## Development
 
-Use Bun 1.4.4.
+Use the Bun version pinned in [CI](.github/workflows/ci.yml).
 
 ```sh
 bun install --frozen-lockfile
