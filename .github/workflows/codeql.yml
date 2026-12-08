@@ -95,7 +95,7 @@ jobs:
       - name: Render the example's Kotlin
         if: matrix.language == 'java-kotlin'
         run: sh test/android/prepare.sh
-      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -121,7 +121,7 @@ jobs:
           -Pkotlin.compiler.execution.strategy=in-process
           "-PcurlewSqliteDir=$GITHUB_WORKSPACE/vendor/curlew-sqlite"
           :example:compileReleaseKotlin
-      - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           # Default setup's categories, so each language's results continue
           # under the name they were first reported with.
